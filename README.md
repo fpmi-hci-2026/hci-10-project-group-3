@@ -68,6 +68,8 @@ python -m pinkmine_mcp --reset
   - [Лабораторная работа 1](docs/reports/lab1.pdf)
   - [Лабораторная работа 2](docs/reports/lab2.pdf)
   - [Лабораторная работа 3](docs/reports/lab3.pdf)
+  - [Лабораторная работа 8](docs/reports/lab8.html)
+- Сквозная проверка ЛР8: [docs/lab8/e2e-protocol.md](docs/lab8/e2e-protocol.md).
 - Схема базы данных: [docs/pinkmine_schema.sql](docs/pinkmine_schema.sql), описание на странице [Схема базы данных](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Database-Schema).
 - Спецификация API: [docs/api/openapi.yaml](docs/api/openapi.yaml), описание и примеры запросов на странице [API-проекта](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Project-API).
 - Документация API в Swagger UI: в папке `docs` выполнить `python -m http.server 8000` и открыть http://localhost:8000/api/.
