@@ -2,7 +2,7 @@
 
 Ответственный: Яхновец Владислав (`01010101-coder`). Дата проверки: 29.11.2026 (повтор 30.11.2026).
 
-AICODE-NOTE: Артефакт №50. Скриншоты — `lab8_img/`, сценарии — `lab8/features/e2e-demo.feature`.
+AICODE-NOTE: Артефакт №50. Скриншоты — `img/`, сценарии — `features/e2e-demo.feature`.
 
 ## 1. Окружение
 
@@ -80,13 +80,13 @@ W3C HTML: `src/index.html` — `lang`, `viewport`, связанные `label`/`i
 
 | Файл | Что показано |
 |---|---|
-| `lab8_img/web_login_1280.png` | Вход, 1280 px, Chrome headless |
-| `lab8_img/web_login_390.png` | Вход, 390 px |
-| `lab8_img/web_board.png` | Канбан с данными API |
-| `lab8_img/web_new_task.png` | Создание задачи |
-| `lab8_img/web_mobile_width.png` | Узкая ширина |
-| `lab8_img/mob_login_errors.png`, `mob_tasks.png` | Flutter: вход и список |
-| `lab8_img/swagger.png` | Swagger UI |
+| `img/web_login_1280.png` | Вход, 1280 px, Chrome headless |
+| `img/web_login_390.png` | Вход, 390 px |
+| `img/web_board.png` | Канбан с данными API |
+| `img/web_new_task.png` | Создание задачи |
+| `img/web_mobile_width.png` | Узкая ширина |
+| `img/mob_login_errors.png`, `mob_tasks.png` | Flutter: вход и список |
+| `img/swagger.png` | Swagger UI |
 
 ## 6. Браузеры и ширины
 

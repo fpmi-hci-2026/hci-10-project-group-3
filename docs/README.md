@@ -3,6 +3,7 @@
 - [Лабораторная работа 1](reports/lab1.pdf)
 - [Лабораторная работа 2](reports/lab2.pdf)
 - [Лабораторная работа 3](reports/lab3.pdf)
+- [Лабораторная работа 8](reports/lab8.pdf), протокол сквозной проверки: [lab8/e2e-protocol.md](lab8/e2e-protocol.md)
 
 ## Материалы
 

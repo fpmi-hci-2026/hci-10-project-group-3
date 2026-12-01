@@ -1149,6 +1149,11 @@ paths:
           schema:
             type: string
             maxLength: 100
+        - name: favorite
+          in: query
+          description: Только задачи из избранного текущего пользователя
+          schema:
+            type: boolean
         - name: sort
           in: query
           schema:
@@ -1349,6 +1354,57 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+  /api/tasks:
+    get:
+      tags: [tasks]
+      operationId: searchTasks
+      summary: Найти задачи во всех проектах
+      description: "Рекомендация ЛР6 №2. Поиск по названию и описанию во всех активных проектах, где пользователь состоит (администратор — во всех)."
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Строка поиска
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          example: вход
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Страница найденных задач
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskPage'
+              example:
+                items:
+                  - id: 42
+                    projectId: 7
+                    title: Экран входа
+                    description: null
+                    status: in_progress
+                    type: task
+                    author: {id: 11, login: jessica, firstName: Джесика, lastName: Ковалёва, email: jessica@pinkmine.by}
+                    assignee: null
+                    dueDate: null
+                    overdue: false
+                    tags: []
+                    version: 2
+                    createdAt: '2026-10-14T07:00:00Z'
+                    updatedAt: '2026-10-20T15:42:00Z'
+                    isFavorite: true
+                page: 1
+                size: 20
+                total: 1
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
   /api/tasks/{taskId}:
     get:
       tags: [tasks]
@@ -1450,6 +1506,65 @@ paths:
           $ref: '#/components/responses/TaskConflict'
         '415':
           $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [tasks]
+      operationId: deleteTask
+      summary: Удалить задачу
+      description: "Рекомендация ЛР6 №3. Удаляет задачу вместе с комментариями, историей и вложениями. Автор удаляет свою задачу, чужую — участник с правом task.delete. Клиент запрашивает подтверждение."
+      parameters:
+        - $ref: '#/components/parameters/TaskId'
+      responses:
+        '204':
+          description: Задача удалена
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/TaskDeleteForbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '409':
+          $ref: '#/components/responses/TaskConflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/tasks/{taskId}/favorite:
+    put:
+      tags: [tasks]
+      operationId: addTaskToFavorites
+      summary: Добавить задачу в избранное
+      description: "Рекомендация ЛР6 №1. Идемпотентно отмечает задачу звёздочкой для текущего пользователя."
+      parameters:
+        - $ref: '#/components/parameters/TaskId'
+      responses:
+        '200':
+          description: Задача в избранном
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteResult'
+              example:
+                taskId: 42
+                isFavorite: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [tasks]
+      operationId: removeTaskFromFavorites
+      summary: Убрать задачу из избранного
+      parameters:
+        - $ref: '#/components/parameters/TaskId'
+      responses:
+        '204':
+          description: Отметка снята
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
         '500':
           $ref: '#/components/responses/InternalError'
   /api/tasks/{taskId}/status:
@@ -2596,6 +2711,17 @@ components:
             message: Изменить комментарий может только его автор
             details: []
             traceId: 4b92a3b4-c5d6-4287-9273-7c8d9e0f1a23
+    TaskDeleteForbidden:
+      description: Чужую задачу удаляет только участник с правом task.delete
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            errorCode: TASK_DELETE_FORBIDDEN
+            message: Удалять чужие задачи может менеджер проекта
+            details: []
+            traceId: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
     ProjectNotFound:
       description: Проект не найден или пользователь не состоит в нём
       content:
@@ -2709,7 +2835,7 @@ components:
     PermissionCode:
       type: string
       description: Код права (permissions.code)
-      enum: [project.create, project.archive, project.delete, member.add, member.remove, task.create, task.assign, task.set_due_date, task.change_status, task.review, task.close, comment.create, role.manage]
+      enum: [project.create, project.archive, project.delete, member.add, member.remove, task.create, task.assign, task.set_due_date, task.change_status, task.review, task.close, task.delete, comment.create, role.manage]
     Error:
       type: object
       required: [errorCode, message, details, traceId]
@@ -3210,6 +3336,9 @@ components:
         updatedAt:
           type: string
           format: date-time
+        isFavorite:
+          type: boolean
+          description: Задача в избранном у текущего пользователя (рекомендация ЛР6 №1)
     TaskDetails:
       allOf:
         - $ref: '#/components/schemas/Task'
@@ -3225,6 +3354,14 @@ components:
             projectArchived:
               type: boolean
               description: true — клиент скрывает кнопки изменения
+    FavoriteResult:
+      type: object
+      required: [taskId, isFavorite]
+      properties:
+        taskId:
+          $ref: '#/components/schemas/Id'
+        isFavorite:
+          type: boolean
     TaskPage:
       type: object
       required: [items, page, size, total]

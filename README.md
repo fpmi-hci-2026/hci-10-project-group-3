@@ -38,6 +38,7 @@ python mock/mock_server.py --port 4010
 ```bash
 cd hci-10-backend-api-group-9/mcp-server
 pip install -r requirements.txt
+export DATABASE_URL=postgresql://pinkmine:pinkmine@localhost:5432/pinkmine   # общая база из docker compose
 python -m pinkmine_mcp --reset
 ```
 
@@ -48,8 +49,8 @@ python -m pinkmine_mcp --reset
 | Репозиторий | Описание |
 |---|---|
 | [hci-10-backend-api-group-9](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9) | Сервер на Python и Flask: REST API (спецификация OpenAPI, mock-сервер, тесты, коллекция Bruno), MCP-сервер, Dockerfile, CI/CD с деплоем на сервер |
-| [hci-10-frontend-group-9](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9) | Веб-клиент: Канбан-доска, список задач, команда, роли и права. Раздаётся nginx в Docker |
-| [hci-10-mobile-group-9](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9) | Мобильное приложение для Android на Flutter: «Мои задачи», смена статуса, push-уведомления, офлайн-режим |
+| [hci-10-frontend-group-9](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9) | Веб-клиент (PWA, mobile-first): Канбан-доска, проекты, команда и приглашения, карточка задачи, уведомления, избранное и поиск, тёмная тема. Раздаётся nginx в Docker |
+| [hci-10-mobile-group-9](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9) | Мобильное приложение для Android на Flutter: задачи с фильтрами и поиском, карточка и создание задачи, проекты, календарь, профиль, уведомления, офлайн-очередь смены статуса |
 
 ## Usage:
 
@@ -62,13 +63,20 @@ python -m pinkmine_mcp --reset
 | Swagger UI реализованных маршрутов | http://localhost:8000/api/docs |
 | PostgreSQL | localhost:5432, БД `pinkmine` |
 
-- Развёрнутый API: http://31.129.97.200/api/hello, Swagger UI: http://31.129.97.200/api/docs.
-- Документация проекта: [вики](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki).
+Демо-данные и миграции после первого запуска:
+
+```bash
+docker compose exec backend python -m flask --app wsgi seed
+docker compose exec -T db psql -U pinkmine -d pinkmine < ../hci-10-backend-api-group-9/deploy/migrations/001_task_favorites_delete.sql
+```
+
+- Развёрнутое приложение (ветка production): веб-клиент http://62.113.106.49/, API http://62.113.106.49/api/health, Swagger UI http://62.113.106.49/api/docs. Демо-вход: `anna@pinkmine.by` / `pinkmine`.
+- Документация проекта: [вики](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki), в том числе [проектирование промптов](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/AI-Prompts).
 - Отчёты по лабораторным работам:
   - [Лабораторная работа 1](docs/reports/lab1.pdf)
   - [Лабораторная работа 2](docs/reports/lab2.pdf)
   - [Лабораторная работа 3](docs/reports/lab3.pdf)
-  - [Лабораторная работа 8](docs/reports/lab8.html)
+  - [Лабораторная работа 8](docs/reports/lab8.pdf)
 - Сквозная проверка ЛР8: [docs/lab8/e2e-protocol.md](docs/lab8/e2e-protocol.md).
 - Схема базы данных: [docs/pinkmine_schema.sql](docs/pinkmine_schema.sql), описание на странице [Схема базы данных](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Database-Schema).
 - Спецификация API: [docs/api/openapi.yaml](docs/api/openapi.yaml), описание и примеры запросов на странице [API-проекта](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Project-API).
