@@ -59,6 +59,7 @@ python -m pinkmine_mcp --reset
 | Сервис | Адрес |
 |---|---|
 | Веб-клиент | http://localhost:8080 |
+| REST API (состояние) | http://localhost:8000/api/health |
 | REST API (Hello World) | http://localhost:8000/api/hello |
 | Swagger UI реализованных маршрутов | http://localhost:8000/api/docs |
 | PostgreSQL | localhost:5432, БД `pinkmine` |
@@ -76,6 +77,10 @@ docker compose exec -T db psql -U pinkmine -d pinkmine < ../hci-10-backend-api-g
   - [Лабораторная работа 1](docs/reports/lab1.pdf)
   - [Лабораторная работа 2](docs/reports/lab2.pdf)
   - [Лабораторная работа 3](docs/reports/lab3.pdf)
+  - [Лабораторная работа 4](docs/reports/lab4.pdf)
+  - [Лабораторная работа 5](docs/reports/lab5.pdf)
+  - [Лабораторная работа 6](docs/reports/lab6.pdf)
+  - [Лабораторная работа 7](docs/reports/lab7.pdf)
   - [Лабораторная работа 8](docs/reports/lab8.pdf)
 - Сквозная проверка ЛР8: [docs/lab8/e2e-protocol.md](docs/lab8/e2e-protocol.md).
 - Схема базы данных: [docs/pinkmine_schema.sql](docs/pinkmine_schema.sql), описание на странице [Схема базы данных](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Database-Schema).

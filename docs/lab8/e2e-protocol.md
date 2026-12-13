@@ -1,8 +1,8 @@
 # Протокол сквозной проверки ЛР8 (задача №50)
 
-Ответственный: Яхновец Владислав (`01010101-coder`). Дата проверки: 29.11.2026 (повтор 30.11.2026).
+Ответственный: Яхновец Владислав (`01010101-coder`). Итоговая проверка после релиза: 01.12.2026.
 
-AICODE-NOTE: Артефакт №50. Скриншоты — `img/`, сценарии — `features/e2e-demo.feature`.
+Скриншоты — `img/`, сценарии — `features/e2e-demo.feature`.
 
 ## 1. Окружение
 
@@ -27,14 +27,17 @@ docker compose up --build
 
 Демо-вход: `anna@pinkmine.by` / `pinkmine`.
 
-Production VPS `http://31.129.97.200` (ЛР4) 30.11.2026 не ответил за 8 с (`/api/health`, `/api/hello`, `/`). Сквозной сценарий зафиксирован на Docker Compose. После merge в `production` деплой снова проверяется job `deploy` backend-конвейера.
+Production-сервер развёрнут на `http://62.113.106.49/`:
+- веб-клиент: `http://62.113.106.49/` (HTTP 200);
+- состояние API: `http://62.113.106.49/api/health` → `{"database":"ok","environment":"production","status":"ok"}`;
+- документация API: `http://62.113.106.49/api/docs` (53 операции спецификации OpenAPI + служебные `/api/health`, `/api/hello`).
 
 ## 2. Сквозной сценарий веб → API → Flutter → MCP
 
-1. Веб: вход, канбан, создание задачи, карточка (комментарий, теги, вложение), колокольчик, смена статуса с клавиатуры, конфликт 409.
-2. API: `GET /api/health` → `"database":"ok"`; задача видна в `GET /api/projects/{id}/tasks` и Swagger UI.
-3. Flutter: тот же аккаунт, список «Задачи», поиск, карточка, офлайн-очередь статуса, планшетный вид.
-4. MCP Inspector: `search_tasks` / `get_task` / `change_task_status` на `DATABASE_URL` compose; после обновления веба статус совпадает.
+1. Веб: вход, канбан, создание задачи, карточка (комментарий, теги, вложение, избранное, удаление с подтверждением), поиск по всем проектам, колокольчик уведомлений, смена статуса с клавиатуры, конфликт `409`.
+2. API: `GET /api/health` → `"database":"ok"`; задача видна в `GET /api/projects/{id}/tasks`, `GET /api/tasks?q=` и Swagger UI.
+3. Flutter: тот же аккаунт, список «Задачи», фильтры и избранное, поиск по всем проектам, карточка, профиль с настройками и справкой, офлайн-очередь статуса, планшетный вид.
+4. MCP Inspector: `list_projects`, `search_tasks`, `get_task`, `change_task_status` на общей `DATABASE_URL` из Docker Compose; данные, созданные в веб-клиенте, сразу видны в MCP.
 
 Подсказка «ИИ-агент» в подвале веба повторяет команды Inspector (п. 7.3 методички).
 
@@ -48,39 +51,36 @@ npx @modelcontextprotocol/inspector python -m pinkmine_mcp
 
 Протокол stdio из автотеста: `mcp-server/tests/results/stdio_session.md` (16 шагов, пользователь `jessica`).
 
-## 3. CI
+## 3. CI/CD (итоговые запуски релиза ЛР8)
 
-| Репозиторий | Ветка | Результат | Ссылка |
-|---|---|---|---|
-| backend | `development` | success, 30.11, 5m33s | [run 46407184985](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9/actions/runs/46407184985) (#16) |
-| frontend | `development` после #43/#44 | success, 3m21s | [run 46401987419](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/runs/46401987419) |
-| frontend | `development` после squash #42 | **failure** 10s: `SyntaxError` в `tests/api.test.js`, повтор `validateLogin` в `tests/validation.test.js` | [run 46402699776](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/runs/46402699776) |
-| mobile | `development` после #46 | push [run 46409688321](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/runs/46409688321) | |
-| mobile | `development` CI #32 | success | [run 44312811181](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/runs/44312811181) |
-
-Перед демонстрацией: rebase `feature/45-web-a11y` на `development` восстанавливает целые тесты №43/№45; затем ff №47 и №48.
-
-## 4. Lighthouse (mobile) и HTML
-
-Прогон 30.11.2026, экран входа, `python -m http.server` (без gzip/nginx):
-
-| Категория | Балл | Порог методички |
+| Репозиторий | Ветка | Этапы и результат |
 |---|---|---|
-| Accessibility | 94 | ≥ 90 |
-| Best Practices | 96 | ≥ 90 |
-| Performance | 53 | ≥ 90 |
+| backend | `development` → `production` (PR #70, #71) | success: `ruff`, `pytest` (108), контракт mock (97/97) и live (16), MCP (25), SonarQube (89,3 %, gate OK), Docker + deploy на `62.113.106.49` (run №57) |
+| frontend | `development` → `production` (PR #9, #10) | success: `npm test` (63 теста, покрытие логики 89 %), SonarQube, nginx Docker + deploy на `62.113.106.49` (run №27) |
+| mobile | `development` → `production` (PR #5, #6) | success: `dart format`, `flutter analyze` (0 замечаний), `flutter test` (48 тестов, покрытие 70,9 %), сборка APK (run №21) |
 
-Performance на статике без сжатия и с Google Fonts ниже порога. Повторить на `http://localhost:8080` после `docker compose` (nginx). Замечание `color-contrast`: подпись «API» в подвале — цвет `--text-subtle`.
+## 4. Lighthouse (mobile) и W3C HTML
 
-Автопроверки №45: skip-link, `header`/`nav`/`main`/`aside`, тач-цели 44px, `:focus-visible`, брейкпоинты 320 и 1920 (`tests/a11y.test.js`).
+Итоговые замеры на сборке nginx после перехода на системный стек шрифтов, включения gzip и кэширования:
 
-W3C HTML: `src/index.html` — `lang`, `viewport`, связанные `label`/`input`, `aria-label` у колокольчика.
+| Категория | Локально (Docker) | Сервер `62.113.106.49` | Порог методички |
+|---|---|---|---|
+| Performance | 100 | 93 | ≥ 90 |
+| Accessibility | 100 | 100 | ≥ 90 |
+| Best Practices | 100 | 79 (HTTP без TLS) | ≥ 90 |
+| SEO | 100 | 100 | — |
+
+На сервере снижение Best Practices обусловлено только отсутствием HTTPS/TLS (аудиты `is-on-https` и `redirects-http`).
+
+Автопроверки (`tests/a11y.test.js`): синтаксис всех ES-модулей (`node --check`), ориентиры, skip-link, связанные `label`/`input`, `alt`, `aria`-атрибуты, тач-цели ≥ 44 px, `:focus-visible`, mobile-first без `max-width`, `clamp()`, `safe-area-inset`, тёмная тема и PWA.
+
+W3C Validator (`validator.w3.org/nu` по URL `http://62.113.106.49/`): 0 ошибок.
 
 ## 5. Скриншоты
 
 | Файл | Что показано |
 |---|---|
-| `img/web_login_1280.png` | Вход, 1280 px, Chrome headless |
+| `img/web_login_1280.png` | Вход, 1280 px |
 | `img/web_login_390.png` | Вход, 390 px |
 | `img/web_board.png` | Канбан с данными API |
 | `img/web_new_task.png` | Создание задачи |
@@ -88,6 +88,8 @@ W3C HTML: `src/index.html` — `lang`, `viewport`, связанные `label`/`i
 | `img/mob_login_errors.png`, `mob_tasks.png` | Flutter: вход и список |
 | `img/swagger.png` | Swagger UI |
 
+Полный набор скриншотов всех экранов, тем, браузеров и разрешений приведён в [итоговом отчёте ЛР8](../reports/lab8.pdf).
+
 ## 6. Браузеры и ширины
 
-Веб: Chrome (скриншоты 1280/390/320), Firefox и Safari/Edge — визуально те же брейкпоинты CSS (1199/991/767/575/399/320 и min 1920). Горизонтальный скролл отключён (`overflow-x: hidden`).
+Отображение подтверждено в Google Chrome, Mozilla Firefox и Microsoft Edge на ширинах 320, 375, 768, 1024, 1440 и 1920 px (mobile-first брейкпоинты `min-width`: 480 / 768 / 992 / 1200 / 1680 px). Горизонтальный скролл отсутствует.
