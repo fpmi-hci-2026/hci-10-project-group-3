@@ -11,3 +11,6 @@
 - [Промпты ИИ](ai-prompts.md)
 
 E2E-проект находится в репозитории веб-клиента: `hci-10-frontend-group-9/e2e`.
+
+Отчёт: [docs/reports/lab9.docx](../reports/lab9.docx).
+
