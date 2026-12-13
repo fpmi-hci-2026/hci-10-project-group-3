@@ -87,6 +87,7 @@ docker compose exec -T db psql -U pinkmine -d pinkmine < ../hci-10-backend-api-g
   - [Лабораторная работа 6](docs/reports/lab6.pdf)
   - [Лабораторная работа 7](docs/reports/lab7.pdf)
   - [Лабораторная работа 8](docs/reports/lab8.pdf)
+  - [Лабораторная работа 9](docs/reports/lab9.pdf)
 - Сквозная проверка ЛР8: [docs/lab8/e2e-protocol.md](docs/lab8/e2e-protocol.md).
 - Схема базы данных: [docs/pinkmine_schema.sql](docs/pinkmine_schema.sql), описание на странице [Схема базы данных](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Database-Schema).
 - Спецификация API: [docs/api/openapi.yaml](docs/api/openapi.yaml), описание и примеры запросов на странице [API-проекта](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/Project-API).
