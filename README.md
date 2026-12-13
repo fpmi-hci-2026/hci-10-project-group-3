@@ -1,5 +1,9 @@
 # Pinkmine
 
+[![CI backend](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9/actions/workflows/ci.yml)
+[![CI web](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/workflows/ci.yml)
+[![CI mobile](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/workflows/ci.yml)
+
 ## Description:
 
 Pinkmine — кроссплатформенная система управления проектами для небольших команд. В ней создаются проекты, формируется команда с ролями (администратор системы, менеджер проекта, участник команды), а задачи ведутся списком и на Канбан-доске с фильтрацией по статусу, типу, сроку, исполнителю и тегу. Задача проходит статусы «Новая», «В работе», «На проверке», «Отложена», «Готова», «Закрыта», а исполнитель получает уведомления о назначении, комментариях и просрочке. Система состоит из веб-клиента, мобильного приложения для Android на Flutter и сервера с REST API на Python и Flask. Для работы с задачами через AI-ассистента реализован MCP-сервер.

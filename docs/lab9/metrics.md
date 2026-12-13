@@ -26,7 +26,8 @@
 - Playwright локально: 65 passed, 3 skipped, 59,3 с.
 - Playwright CI production: 79 passed, 52 skipped, 4,0 мин.
 - Flutter: 49 passed, около 5 с.
-- Pytest lab9: 14 passed, 9,5 с.
+- Pytest lab9: 21 passed (`tests/test_lab9_*.py`), 9,5 с.
+- Playwright API (`e2e/tests/api.spec.js`): 14 passed.
 - Backend полный набор: 122 теста, CI.
 
 ## Нестабильные тесты
