@@ -1,8 +1,5 @@
 # Pinkmine
 
-[![CI backend](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-backend-api-group-9/actions/workflows/ci.yml)
-[![CI web](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-frontend-group-9/actions/workflows/ci.yml)
-[![CI mobile](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/workflows/ci.yml/badge.svg)](https://github.com/fpmi-hci-2026/hci-10-mobile-group-9/actions/workflows/ci.yml)
 
 ## Description:
 
