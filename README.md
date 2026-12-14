@@ -77,6 +77,7 @@ docker compose exec -T db psql -U pinkmine -d pinkmine < ../hci-10-backend-api-g
 
 - Развёрнутое приложение (ветка production): веб-клиент http://62.113.106.49/, API http://62.113.106.49/api/health, Swagger UI http://62.113.106.49/api/docs. Демо-вход: `anna@pinkmine.by` / `pinkmine`.
 - Документация проекта: [вики](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki), в том числе [проектирование промптов](https://github.com/fpmi-hci-2026/hci-10-project-group-3/wiki/AI-Prompts).
+- Презентация проекта: [Google Slides](https://docs.google.com/presentation/d/1bmTvbS5pMDPZZjjrscARLKjCcr3VsGyd/edit).
 - Лабораторная работа 9: [тест-план](docs/lab9/test-plan.md), [тест-кейсы](docs/lab9/test-cases.md), [дефекты](docs/lab9/defects.md), [метрики](docs/lab9/metrics.md).
 - Отчёты по лабораторным работам:
   - [Лабораторная работа 1](docs/reports/lab1.pdf)
